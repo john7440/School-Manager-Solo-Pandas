@@ -1,6 +1,6 @@
 # 📚 Application de Gestion Scolaire
 
-Cette application est le fruit d'une collaboration avec Rafael Da Silva, Rémi Campistron, Rafaël Ducasse et Théo Sarhane. Elle permet de gérer les enseignants et les cours au sein d’un établissement scolaire.  
+L'application originale est le fruit d'une collaboration avec Rafael Da Silva, Rémi Campistron, Rafaël Ducasse et Théo Sarhane. Elle permet de gérer les enseignants et les cours au sein d’un établissement scolaire.  
 Elle propose des fonctionnalités adaptées à trois profils : **Directeur**, **Élève**, et **Enseignant**.
 
 ---
@@ -47,8 +47,3 @@ Elle propose des fonctionnalités adaptées à trois profils : **Directeur**, **
 
 ---
 
-## 🚀 Installation & Utilisation
-
-1. Clonez le projet :  
-   ```bash
-    git clone https://github.com/john7440/GestionEcole---Groupe.git
