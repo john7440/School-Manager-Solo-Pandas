@@ -1,34 +1,16 @@
-from dataclasses import dataclass, field
-from typing import List
-from person import Person
+# -*- coding: utf-8 -*-
+"""Classe Student héritant de Person."""
 
+from dataclasses import dataclass
+from person import Person
 
 @dataclass
 class Student(Person):
     """
-    Classe représentant un étudiant.
+    Représente un étudiant qui
+    hérite de Person et ajoute un statut
     """
-    id: int
-    courses: List['Course'] = field(default_factory=list)
+    status: str = "pending"
 
     def __str__(self) -> str:
-        """
-        Retourne une représentation textuelle lisible de l'étudiant.
-        Inclut le prénom, le nom, l'âge, l'adresse, l'ID et
-        la liste des cours suivis.
-        :return: String représentant l'objet Student.
-        """
-        cours = ", ".join(course.name for course in self.courses) if self.courses else "Aucun cours"
-        return (f"{self.firstName} {self.lastName}, {self.age} ans, "
-                f"{self.address}, ID : {self.id}, Cours : {cours}")
-
-    def __repr__(self) -> str:
-        """
-        Retourne une représentation textuelle pour le développement.
-        Inclut le prénom, le nom, l'âge, l'adresse, l'ID et
-        la liste des cours suivis.
-        :return: String représentant l'objet Student.
-        """
-        cours = [course.name for course in self.courses]
-        return (f"Student({self.firstName}, {self.lastName}, {self.age}, "
-                f"{self.address}, id={self.id}, cours={cours})")
+        return f"{self.first_name} {self.last_name}, {self.age} ans, {self.address} (status: {self.status})"

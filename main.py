@@ -1,143 +1,59 @@
-# test_students.py
-# -*- coding: utf-8 -*-
-from datetime import datetime, date
-
-from address import Address
+from data_factory import DataFactory
 from director import Director
-from student import Student
-from teacher import Teacher
-from course import Course   # <-- Manquait dans ton code
-
-
-def test_create_students():
-    """Crée des étudiants et les renvoie."""
-
-    # Création des adresses
-    address1 = Address(street="123 Rue de Paris", city="Paris", zipcode="75001")
-    address2 = Address(street="45 Avenue de Lyon", city="Lyon", zipcode="69000")
-    address3 = Address(street="78 Boulevard Saint-Germain", city="Paris", zipcode="75005")
-
-    # Création des étudiants
-    student1 = Student(firstName="Alice", lastName="Dupont", age=20, address=address1, id=1)
-    student2 = Student(firstName="Bob", lastName="Martin", age=22, address=address2, id=2)
-    student3 = Student(firstName="Charlie", lastName="Durand", age=21, address=address3, id=3)
-
-    return [student1, student2, student3]
-
-
-def test_create_teachers():
-    """Crée des professeurs et les renvoie."""
-
-    # Création des adresses
-    address1 = Address(street="123 Rue de Paris", city="Paris", zipcode="75001")
-    address2 = Address(street="45 Avenue de Lyon", city="Lyon", zipcode="69000")
-    address3 = Address(street="78 Boulevard Saint-Germain", city="Paris", zipcode="75005")
-
-    # Création des professeurs avec jour/mois/année
-    teacher1 = Teacher(firstName="Pierre", lastName="Dupont", age=40, address=address1,
-                       arrivalDate=date(2020, 2, 10))
-    teacher2 = Teacher(firstName="Martin", lastName="Dumoulin", age=35, address=address2,
-                       arrivalDate=date(2015, 4, 10))
-    teacher3 = Teacher(firstName="Sandra", lastName="Dupré", age=30, address=address3,
-                       arrivalDate=date(2023, 5, 17))
-
-    return [teacher1, teacher2, teacher3]
-
-
-def test_create_courses(teachers, students):
-    """Crée des cours et les renvoie."""
-
-    teacher1, teacher2, teacher3 = teachers
-    student1, student2, student3 = students
-
-    course1 = Course(
-        name="Anglais",
-        start_date=date(2025, 2, 1),
-        end_date=date(2025, 6, 30),
-        teacher=teacher1,
-        students=[student1, student2, student3]
-    )
-
-    course2 = Course(
-        name="Mathématiques",
-        start_date=date(2025, 3, 1),
-        end_date=date(2025, 7, 31),
-        teacher=teacher2,
-        students=[student1, student3]
-    )
-
-    course3 = Course(
-        name="Physique",
-        start_date=date(2025, 4, 1),
-        end_date=date(2025, 8, 31),
-        teacher=teacher3,
-        students=[student2]
-    )
-
-    return [course1, course2, course3]
-
+from address import Address
 
 if __name__ == "__main__":
-    print("\n--- Création des étudiants ---\n")
-    student_list = test_create_students()
-    for student in student_list:
-        print(student)
+    print("\n--- Création des données ---\n")
+    students = DataFactory.create_students()
+    teachers = DataFactory.create_teachers()
+    courses = DataFactory.create_courses(teachers)
 
-    print("\n--- Création des professeurs ---\n")
-    teacher_list = test_create_teachers()
-    for teacher in teacher_list:
-        print(teacher)
+    # Création du directeur
+    director_address = Address("10 rue des jonquilles", "Paris", "75000")
+    print("Directeur : Martial Bret, 55 ans,", director_address)
 
-    print("\n--- Création des cours ---\n")
-    course_list = test_create_courses(teacher_list, student_list)
-    for course in course_list:
-        print(course)
+    # Instanciation du système
+    director = Director()
 
+    print("\n--- Système Inscription ---\n")
+    # Enregistrement des étudiants
+    for student in students:
+        director.register_student(student)
 
-    print("\n--- Création du directeur ---\n")
+    # Acceptation / rejet via ID
+    director.accept_student(1)  # accepte Alice
+    director.reject_student(3)  # refuse Charlie
+    director.show_students()
 
-    director_address = Address(
-        street="10 rue des jonquilles",
-        city="Paris",
-        zipcode="75000"
-    )
+    # la gestion des profs
+    print("\n--- Gestion des enseignants ---\n")
+    for teacher in teachers:
+        director.register_teacher(teacher)
 
-    director = Director(
-        firstName="Michel",
-        lastName="Dupré",
-        age=55,
-        address=director_address,
-        teachers=teacher_list,
-        students=student_list,
-        courses=course_list
+    director.accept_teacher(1)  # accepte Pierre
+    director.accept_teacher(2)  # accepte Martin
+    director.accept_teacher(3)  # accepte Sandra
+    director.show_teachers()
 
-    )
+    # gestion des cours
+    print("\n--- Ajout des cours ---\n")
+    director.add_course("Anglais", teacher_id=1, start_date="2025-02-01", end_date="2025-06-30")
+    director.add_course("Mathématiques", teacher_id=2, start_date="2025-03-01", end_date="2025-07-31")
+    director.add_course("Physique", teacher_id=3, start_date="2025-04-01", end_date="2025-08-31")
+    director.show_courses()
 
-    print(f"Directeur : {director.firstName} {director.lastName}")
+    print("\n--- Inscriptions aux cours ---\n")
+    director.enroll_student_in_course(student_id=1, course_id=1)  # Alice → Anglais
+    director.enroll_student_in_course(student_id=3, course_id=2)  # Charlie refusé → bloqué
 
-    print("\n--- Suppression d’un étudiant ---\n")
-    remove_student = student_list[1]
-    print(f"Suppression de : {remove_student.firstName} {remove_student.lastName}")
-    director.remove_student(remove_student)
+    print("\n--- Visualisation des cours ---\n")
+    director.show_course_enrollments(1)  # Étudiants inscrits au cours d'anglais
+    director.show_teacher_schedule(1)    # Emploi du temps de Pierre
+    director.show_student_courses(1)     # Cours suivis par Alice
 
-    print("\nÉtudiants restants :")
-    for s in director.students:
-        print(f"- {s.firstName} {s.lastName}")
+    #Sauvegarde et load datas
+    print("\n--- Sauvegarde et rechargement ---\n")
+    director.save_data()
+    director.load_data()
+    director.show_summary()
 
-    print("\n--- Suppression d’un cours ---\n")
-    remove_course = course_list[1]
-    print(f"Suppression de : {remove_course.name}")
-    director.remove_course(remove_course)
-
-    print("\nCours restants :")
-    for c in director.courses:
-        print(f"- {c.name}")
-
-    print("\n--- Suppression d’un professeur ---\n")
-    remove_teacher = teacher_list[1]
-    print(f"Suppression de : {remove_teacher.firstName} {remove_teacher.lastName}")
-    director.remove_teacher(remove_teacher)
-
-    print("\nProfesseurs restants :")
-    for t in director.teachers:
-        print(f"- {t.firstName} {t.lastName}")

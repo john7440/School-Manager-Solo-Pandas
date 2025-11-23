@@ -1,0 +1,7 @@
+id,first_name,last_name,age,status,address
+1,Alice,Dupont,20,accepted,"123 Rue de Paris, Paris 75001"
+2,Bob,Martin,22,pending,"45 Avenue de Lyon, Lyon 69000"
+3,Charlie,Durand,21,rejected,"78 Boulevard Saint-Germain, Paris 75005"
+4,Sara,Pilven,21,pending,"12 Rue Victor Hugo, Marseille 13001"
+5,John,Maier,21,pending,"5 Place Bellecour, Lyon 69002"
+6,Mouli,Moulox,21,pending,"20 Avenue des Champs-Élysées, Paris 75008"

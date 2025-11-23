@@ -1,0 +1,4 @@
+id,first_name,last_name,age,arrival_date,status,address
+1,Pierre,Dupont,40,2020-02-10,accepted,"123 Rue de Paris, Paris 75001"
+2,Martin,Dumoulin,35,2015-04-10,accepted,"45 Avenue de Lyon, Lyon 69000"
+3,Sandra,Dupré,30,2023-05-17,accepted,"78 Boulevard Saint-Germain, Paris 75005"

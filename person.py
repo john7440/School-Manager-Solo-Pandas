@@ -2,8 +2,7 @@
 # -*- coding: utf-8 -*-
 from dataclasses import dataclass
 from abc import ABC
-import address
-
+from address import Address
 
 @dataclass
 class Person(ABC):
@@ -11,26 +10,26 @@ class Person(ABC):
     Classe représentant une personne (abstraite)
 
     Attributs :
-        firstName : prénom de la personne
-        lastName : nom de la personne
+        first_name : prénom de la personne
+        last_name : nom de la personne
         age : âge de la personne
-        address : adresse de la personne
+        address : adresse de la personne (objet Address)
     """
 
-    firstName: str
-    lastName: str
+    first_name: str
+    last_name: str
     age: int
-    address: address
+    address: Address
 
     def __str__(self) -> str:
         """
-        Permet de configurer l'affichage d'une personne peu importe son type.
+        Affichage print d'une personne
         """
-        return f"{self.firstName} {self.lastName}, {self.age} ans, {self.address}"
+        return f"{self.first_name} {self.last_name}, {self.age} ans, {self.address}"
 
     def __repr__(self) -> str:
         """
-        Permet de configurer l'affichage d'une personne pour le développement.
+        Affichage dev
         """
-        return (f"Person({self.firstName!r}, {self.lastName!r}, "
+        return (f"Person({self.first_name!r}, {self.last_name!r}, "
                 f"{self.age!r}, {self.address!r})")
