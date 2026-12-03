@@ -1,49 +1,29 @@
-# 📚 Application de Gestion Scolaire
+# Gestion scolaire avec Python et pandas
 
-L'application originale est le fruit d'une collaboration avec Rafael Da Silva, Rémi Campistron, Rafaël Ducasse et Théo Sarhane. Elle permet de gérer les enseignants et les cours au sein d’un établissement scolaire.  
-Elle propose des fonctionnalités adaptées à trois profils : **Directeur**, **Élève**, et **Enseignant**.
+Adaptation individuelle en Python d’un projet de groupe de gestion scolaire. Les élèves, enseignants, cours et inscriptions sont gérés dans des `DataFrame` pandas et sauvegardés en CSV.
 
----
+## Fonctionnalités
 
-## 👨‍💼 Pour le Directeur
+- Enregistrer les demandes d’inscription des élèves et des enseignants, puis les accepter ou les refuser.
+- Ajouter des cours à un enseignant disponible et inscrire les élèves acceptés.
+- Consulter les inscrits d’un cours, l’emploi du temps d’un enseignant et les cours d’un élève.
+- Sauvegarder puis recharger les quatre tables CSV.
 
-### Gestion des élèves
-- ➕ Ajouter un élève à la liste des élèves  
-- 📋 Afficher la liste des élèves  
-- 🔍 Consulter le détail d’un élève : identité, âge, adresse  
-- ✏️ Modifier un élève : mettre à jour ses informations (nom, prénom, âge, adresse, etc.)  
-- 🗑️ Supprimer un élève de la liste  
-- ✅ Valider l’inscription d’un élève
+## Installation et utilisation
 
-### Gestion des enseignants
-- 📋 Afficher la liste des enseignants : prénom, nom, âge, date d’arrivée, adresse  
-- 🔍 Consulter le détail d’un enseignant : identité, adresse, date d’arrivée, liste des cours  
-- ➕ Ajouter un enseignant : saisir prénom, nom, âge, adresse, date d’arrivée  
-- ✏️ Modifier un enseignant : mettre à jour ses informations  
-- 🗑️ Supprimer un enseignant  
+Prérequis : Python 3 et pandas. Dans un environnement virtuel activé, depuis la racine du dépôt :
 
-### Gestion des cours
-- 📋 Afficher la liste des cours : dénomination, date de début, date de fin, enseignant responsable  
-- 🔍 Consulter le détail d’un cours : dénomination, dates, enseignant, liste des élèves inscrits  
-- ➕ Ajouter un cours : dénomination, date de début, date de fin, enseignant assigné  
-- ✏️ Modifier un cours : mettre à jour la dénomination, les dates, l’enseignant assigné  
-- 🗑️ Supprimer un cours  
+```bash
+python -m pip install pandas
+python main.py
+```
 
----
+[`main.py`](main.py) déroule une démonstration prédéfinie, sans menu interactif. Il génère de nouvelles données d’exemple puis **réécrit** `students.csv`, `teachers.csv`, `courses.csv` et `enrollments.csv` dans le dossier courant. Faites une copie avant de lancer la démonstration si vous avez modifié ces fichiers.
 
-## 🎓 Pour l’Élève
+## Structure
 
-- 📝 Faire une demande d’inscription : saisir prénom, nom, âge, adresse  
-  - La demande est enregistrée comme **« en attente »**  
-  - Le directeur valide ou refuse la demande  
-- 📋 Consulter la liste des cours proposés : dénomination, dates, enseignant responsable  
+- [`director.py`](director.py) : gestion des tables, règles d’inscription et sauvegarde CSV.
+- [`data_factory.py`](data_factory.py) : création des exemples.
+- [`doc/`](doc/) : spécifications et diagrammes du projet d’origine.
 
----
-
-## 👨‍🏫 Pour l’Enseignant
-
-- 📋 Afficher les élèves d’un cours : dénomination, dates de début et de fin  
-- 📋 Consulter la liste des cours auxquels il est assigné : dénomination, dates de début et de fin  
-
----
-
+Le projet de groupe d’origine a été réalisé avec Rafael Da Silva, Rémi Campistron, Rafaël Ducasse et Théo Sarhane.
